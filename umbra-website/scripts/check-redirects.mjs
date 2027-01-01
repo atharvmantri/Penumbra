@@ -39,7 +39,7 @@ for (const [file, slide] of entries) {
     new RegExp(`<meta\\s+http-equiv=["']refresh["']\\s+content=["']0;\\s*url=${escaped}["']\\s*/?>`, "i"),
     `${file} should keep its meta-refresh fallback to ${target}`,
   );
-  assert.doesNotMatch(html, /rel=["']canonical["']/i, `${file} must not reference an unbuilt story asset`);
+  assert.doesNotMatch(html, /<link\b[^>]*\brel\s*=\s*["'][^"']*\bcanonical\b/i, `${file} must not reference an unbuilt story asset`);
 }
 
 const assets = join(output, "assets");
